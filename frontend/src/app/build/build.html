@@ -1,0 +1,24 @@
+<h3 class="title">
+  Pizzeria now gives you options to build your own pizza.
+</h3>
+
+<table class="ingredient-table">
+  <tr *ngFor="let item of ingredients" class="row">
+    <td><img [src]="item.image" class="img" /></td>
+
+    <td class="name">{{ item.tname }} <span class="price">₹{{ item.price }}</span></td>
+
+    <td>
+      <input type="checkbox" [checked]="isSelected(item.id)" (change)="toggle(item)" />
+    </td>
+
+    <td class="add-link" (click)="toggle(item)">Add</td>
+  </tr>
+</table>
+
+<div class="total">
+  Total Cost : {{ total() }}
+</div>
+
+<button class="build-btn" (click)="goToCart()">Go to Cart</button>
+

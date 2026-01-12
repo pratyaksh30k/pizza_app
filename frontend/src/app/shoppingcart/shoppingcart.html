@@ -1,0 +1,56 @@
+<div class="cart-container" *ngIf="cartItems.length > 0; else noCart">
+  <div class="left">
+    <h1 class="cart-title">My Cart</h1>
+
+    <div class="cart-list">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <div class="left-section" style="display: flex; gap: 20px;">
+          <img [src]="item.image" class="pizza-img" />
+          <div class="mid-section">
+            <h2>{{ item.name }}</h2>
+            <p>₹{{ item.price }}</p>
+          </div>
+        </div>
+
+        <div class="quantity-box">
+          <button (click)="decreaseQty(item)">-</button>
+          <span>{{ item.qty }}</span>
+          <button (click)="increaseQty(item)">+</button>
+        </div>
+
+        <button class="delete-btn" (click)="removeItem(item.id)">🗑</button>
+      </div>
+    </div>
+
+    <h2 class="subtotal">Sub Total : ₹{{ subTotal }}</h2>
+  </div>
+  <div class="right">
+    <h2>The total amount of</h2>
+
+    <div class="amount-block">
+      <div class="row">
+        <span style="font-weight: bold; font-size: 18px;">Pizza:</span>
+        <span>₹{{ subTotal }}</span>
+      </div>
+
+      <div class="row">
+        <span class="dropdown" style="font-weight: bold; font-size: 18px;">Ingredients:</span>
+        <span>₹{{ ingredientTotal }}</span>
+      </div>
+    </div>
+
+    <h2 class="grand-total">Total : ₹{{ subTotal + ingredientTotal }}</h2>
+
+    <div class="btn-area">
+      <button class="pay-btn" (click)="payNow()">Pay</button>
+      <button class="clear-btn" (click)="cancel()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #noCart>
+  <div class="empty">
+    <h1>Your cart is empty!</h1>
+    <button (click)="goToOrder()">Order Pizza</button>
+  </div>
+</ng-template>

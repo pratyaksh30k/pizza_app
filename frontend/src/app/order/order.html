@@ -1,0 +1,35 @@
+<div class="pizza-container">
+  <div class="pizza-card" *ngFor="let p of pizzas">
+    <img [src]="p.image" alt="pizza" class="pizza-img" />
+
+    <div class="content">
+      <h2 style="text-align: center">{{ p.name | titlecase }}</h2>
+
+      <p class="type" [class.veg]="p.type === 'veg'" [class.nonveg]="p.type === 'nonveg'"></p>
+
+      <p style="font-size: 15px;" class="description line-clamp">{{ p.description }}</p>
+
+      <p style="font-size: 15px;" class="line-clamp">
+        <b>Ingredients: </b>
+        <ng-container *ngFor="let i of p.ingredients; let last = last">
+          {{ i.iname }}<span *ngIf="!last">, </span>
+        </ng-container>
+      </p>
+
+      <p style="font-size: 15px;" class="line-clamp">
+        <b>Toppings: </b>
+        <ng-container *ngFor="let i of p.topping; let last = last">
+          {{ i.tname }}<span *ngIf="!last">, </span>
+        </ng-container>
+      </p>
+    </div>
+
+    <div class="bottom">
+      <span class="price">₹{{ p.price }}</span>
+
+      <button (click)="toggleCart(p)" [class.remove]="cartService.isInCart(p.id)">
+        {{ cartService.isInCart(p.id) ? 'Remove from Cart' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+</div>

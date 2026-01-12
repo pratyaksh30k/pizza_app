@@ -1,0 +1,125 @@
+.cart-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  margin-top: 60px;
+}
+
+.left, .right {
+  background: white;
+  padding: 20px;
+  width: 48%;
+  border: 1px solid #ddd;
+}
+
+.cart-title {
+  margin-bottom: 15px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+
+.pizza-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 6px;
+}
+
+.mid-section h2 {
+  margin: 0;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-box button {
+  padding: 4px 10px;
+  background: #50555e;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+.item-total {
+  width: 120px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #c70000;
+}
+
+.subtotal {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.right h2 {
+  margin-bottom: 20px;
+}
+
+.amount-block {
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.grand-total {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.btn-area {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.pay-btn {
+  background: #ffb700;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.clear-btn {
+  background: #222;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.empty {
+  text-align: center;
+  padding: 80px;
+}
+
+.empty button {
+  padding: 10px 25px;
+  background: black;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
